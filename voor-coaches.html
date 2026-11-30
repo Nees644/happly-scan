@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voor coaches · Sterker op je werk · Happly</title>
+<meta name="description" content="Jij coacht, en wij doen de rest. Sterker op je werk is een nieuwe inkomstenstroom naast je eigen coachpraktijk.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{--paars:#1A0B2E;--magenta:#D6026F;--roze:#FF8CC4;--room:#F7F3F0;--wit:#fff;--grijs:#6B6472;--lijn:#E6DFE9;--lav:#E3D6EE}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',system-ui,sans-serif;color:var(--paars);background:var(--room);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;line-height:1.12}
+h1{font-size:clamp(2.3rem,5.4vw,3.6rem);margin-bottom:.35em}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem);margin-bottom:.5em}
+h3{font-size:1.3rem;margin-bottom:.3em}
+em{font-style:normal;color:var(--magenta)}
+a{color:var(--magenta)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+header{background:var(--wit);border-bottom:1px solid var(--lijn)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+header img{height:28px;display:block}
+.knop{display:inline-block;font:inherit;font-weight:600;font-size:16px;background:var(--magenta);color:#fff;border:0;border-radius:999px;padding:13px 28px;cursor:pointer;text-decoration:none}
+.knop:disabled{opacity:.45;cursor:not-allowed}
+.knop.klein{padding:9px 18px;font-size:14.5px}
+.hero{position:relative;overflow:hidden;color:#fff;padding:84px 0 92px;
+background:radial-gradient(circle at 82% 48%,rgba(255,140,196,.30),transparent 34%),radial-gradient(circle at 4% 110%,rgba(255,190,150,.18),transparent 40%),linear-gradient(160deg,#3A1650 0%,#4C1E62 55%,#6A2A70 100%)}
+.hero .tekst{max-width:600px;position:relative;z-index:1}
+.hero h1 em{color:var(--roze)}
+.hero p{color:var(--lav);font-size:1.15rem;margin-bottom:28px}
+.hero svg{position:absolute;right:6%;top:50%;transform:translateY(-50%);width:300px}
+section{padding:76px 0}
+.intro{max-width:680px;color:var(--grijs);font-size:1.08rem;margin-bottom:34px}
+.kaarten{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.kaart{background:var(--wit);border:1px solid var(--lijn);border-radius:14px;padding:26px}
+.kaart p{color:var(--grijs)}
+.stappen{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.stap{background:var(--wit);border:1px solid var(--lijn);border-radius:14px;padding:24px;counter-increment:s}
+.stap::before{content:counter(s);display:block;font-family:'DM Serif Display',serif;font-size:2rem;color:var(--magenta);line-height:1;margin-bottom:10px}
+.stap p{color:var(--grijs);font-size:15.5px}
+.alt{background:var(--wit)}
+.founding{background:#FDEEF4;border-radius:16px;padding:34px 36px;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+.founding p{color:#5A2A44}
+ul.past{list-style:none}
+ul.past li{padding:7px 0 7px 28px;position:relative}
+ul.past li::before{content:"";position:absolute;left:0;top:15px;width:14px;height:8px;border-left:2.5px solid var(--magenta);border-bottom:2.5px solid var(--magenta);transform:rotate(-45deg)}
+.formulier{max-width:640px}
+form.kaart{margin-top:10px}
+label{display:block;font-size:14px;font-weight:600;margin:16px 0 5px}
+.opt{font-weight:400;color:var(--grijs)}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;font:inherit;font-size:16px;padding:11px 13px;border:1.5px solid var(--lijn);border-radius:9px;background:var(--wit);color:var(--paars)}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--magenta);outline-offset:1px;border-color:var(--magenta)}
+.pillen{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.pillen label{margin:0;font-weight:400;font-size:15px;border:1.5px solid var(--lijn);border-radius:999px;padding:8px 14px;cursor:pointer;background:var(--wit)}
+.pillen input{position:absolute;opacity:0;pointer-events:none}
+.pillen label:has(input:checked){border-color:var(--magenta);background:#FDF5F9;color:var(--magenta);font-weight:600}
+form .knop{margin-top:24px}
+.fout{background:#FDEEF4;border:1px solid #F3C6DB;color:#8A0044;border-radius:9px;padding:11px 14px;font-size:14.5px;margin-top:18px}
+.klein-tekst{font-size:14px;color:var(--grijs);margin-top:18px}
+footer{border-top:1px solid var(--lijn);padding:26px 0;font-size:13.5px;color:var(--grijs)}
+[hidden]{display:none}
+@media (max-width:900px){.hero svg{position:relative;right:auto;top:auto;transform:none;width:170px;display:block;margin:-30px 0 6px -6px}.hero{padding:44px 0 64px}.stappen{grid-template-columns:1fr 1fr}.founding{grid-template-columns:1fr;padding:28px 24px}}
+@media (max-width:600px){.kaarten,.stappen{grid-template-columns:1fr}section{padding:56px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="https://happly.nl"><img src="happly-logo.svg" alt="Happly"></a><a class="knop klein" href="#aanmelden">Meld je aan</a></div></header>
+
+<div class="hero"><div class="wrap">
+  <svg viewBox="0 0 620 620" aria-hidden="true"><defs><linearGradient id="kg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB38A"/><stop offset="1" stop-color="#FF4FA3"/></linearGradient></defs><circle cx="310" cy="310" r="176.4" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="33"/><path d="M408.4 340.3 L407.6 342.9 L406.6 345.5 L405.6 348.1 L404.5 350.6 L403.4 353.1 L402.2 355.6 L400.9 358.1 L399.5 360.5 L398.1 363.0 L396.6 365.4 L395.0 367.7 L393.4 370.0 L391.7 372.3 L389.9 374.6 L388.1 376.8 L386.2 379.0 L384.2 381.1 L382.2 383.1 L380.1 385.1 L378.0 387.1 L375.8 389.0 L373.5 390.9 L371.2 392.6 L368.8 394.4 L366.4 396.0 L363.9 397.6 L361.4 399.1 L358.8 400.6 L356.1 402.0 L353.5 403.3 L350.8 404.5 L348.0 405.6 L345.2 406.7 L342.4 407.7 L339.6 408.6 L336.7 409.4 L333.8 410.2 L330.9 410.8 L327.9 411.4 L325.0 411.9 L322.0 412.3 L319.0 412.6 L316.0 412.8 L313.0 413.0 L310.0 413.0 L307.0 413.0 L304.0 412.8 L301.0 412.6 L298.0 412.3 L295.0 411.9 L292.1 411.4 L289.1 410.8 L286.2 410.2 L283.3 409.4 L280.4 408.6 L277.6 407.7 L274.8 406.7 L272.0 405.6 L269.2 404.5 L266.5 403.3 L263.9 402.0 L261.2 400.6 L258.6 399.1 L256.1 397.6 L253.6 396.0 L251.2 394.4 L248.8 392.6 L246.5 390.9 L244.2 389.0 L242.0 387.1 L239.9 385.1 L237.8 383.1 L235.8 381.1 L233.8 379.0 L231.9 376.8 L230.1 374.6 L228.3 372.3 L226.6 370.0 L225.0 367.7 L223.4 365.4 L221.9 363.0 L220.5 360.5 L219.1 358.1 L217.8 355.6 L216.6 353.1 L215.5 350.6 L214.4 348.1 L213.4 345.5 L212.4 342.9 L211.6 340.3 A3.5 3.5 0 0 1 217.7 337.1 L217.7 337.1 L219.3 339.0 L221.0 341.0 L222.7 342.8 L224.4 344.7 L226.2 346.4 L228.0 348.2 L229.8 349.8 L231.7 351.5 L233.6 353.0 L235.5 354.5 L237.5 356.0 L239.4 357.4 L241.4 358.8 L243.4 360.1 L245.4 361.4 L247.5 362.6 L249.5 363.8 L251.6 364.9 L253.7 366.0 L255.8 367.0 L257.9 368.0 L260.0 368.9 L262.2 369.8 L264.3 370.7 L266.4 371.5 L268.6 372.2 L270.7 372.9 L272.9 373.6 L275.1 374.2 L277.2 374.8 L279.4 375.4 L281.6 375.9 L283.8 376.4 L286.0 376.8 L288.1 377.2 L290.3 377.5 L292.5 377.8 L294.7 378.1 L296.9 378.3 L299.1 378.5 L301.2 378.7 L303.4 378.8 L305.6 378.9 L307.8 379.0 L310.0 379.0 L312.2 379.0 L314.4 378.9 L316.6 378.8 L318.8 378.7 L320.9 378.5 L323.1 378.3 L325.3 378.1 L327.5 377.8 L329.7 377.5 L331.9 377.2 L334.0 376.8 L336.2 376.4 L338.4 375.9 L340.6 375.4 L342.8 374.8 L344.9 374.2 L347.1 373.6 L349.3 372.9 L351.4 372.2 L353.6 371.5 L355.7 370.7 L357.8 369.8 L360.0 368.9 L362.1 368.0 L364.2 367.0 L366.3 366.0 L368.4 364.9 L370.5 363.8 L372.5 362.6 L374.6 361.4 L376.6 360.1 L378.6 358.8 L380.6 357.4 L382.5 356.0 L384.5 354.5 L386.4 353.0 L388.3 351.5 L390.2 349.8 L392.0 348.2 L393.8 346.4 L395.6 344.7 L397.3 342.8 L399.0 341.0 L400.7 339.0 L402.3 337.1 A3.5 3.5 0 0 1 408.4 340.3 Z" fill="url(#kg)"/></svg>
+  <div class="tekst">
+    <h1>Jij coacht.<br><em>Wij doen de rest.</em></h1>
+    <p>Sterker op je werk: elke week een vast kwartier met een vaste coach. Voor jou een nieuwe inkomstenstroom naast je eigen praktijk.</p>
+    <a class="knop" href="#aanmelden">Word founding coach</a>
+  </div>
+</div></div>
+
+<section>
+  <div class="wrap">
+    <h2>Wat je <em>krijgt.</em></h2>
+    <p class="intro">Goede gesprekken voeren is je vak. Alles eromheen kost de meeste tijd. Bij Sterker op je werk regelen wij dat, zodat jij doet waar je goed in bent.</p>
+    <div class="kaarten">
+      <div class="kaart"><h3>Een product dat werkgevers snappen</h3><p>Een vaste prijs en een helder resultaat: sterker op je werk in 15 minuten per week. Je biedt het direct aan in je eigen netwerk.</p></div>
+      <div class="kaart"><h3>Alles eromheen geregeld</h3><p>Aanmelding, factuur, betaling en planning lopen via Happly. Jij hoeft geen offertes te schrijven en geen facturen na te lopen.</p></div>
+      <div class="kaart"><h3>Het Happly-protocol en Zetjes</h3><p>Een vaste opbouw per kwartier, gebouwd op de STAP-methode. Tussendoor helpt Zetjes je deelnemer verder op het moment zelf.</p></div>
+      <div class="kaart"><h3>Een agenda die je kunt plannen</h3><p>Goed planbare afspraken op tijdstippen die jou goed uitkomen. Elke deelnemer houdt dezelfde coach, dus je bouwt echt iets op.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Zo word je <em>coach.</em></h2>
+    <p class="intro">Van kennismaking tot je eerste kwartier, in vier stappen.</p>
+    <div class="stappen">
+      <div class="stap"><h3>Kennismaking</h3><p>Twintig minuten bellen: wat het voor jouw praktijk kan betekenen.</p></div>
+      <div class="stap"><h3>Opleiding</h3><p>Je leert het Happly-protocol, de STAP-methode en werken met Zetjes.</p></div>
+      <div class="stap"><h3>Certificering</h3><p>Je bent gecertificeerd coach voor Sterker op je werk.</p></div>
+      <div class="stap"><h3>Aan de slag</h3><p>Je biedt Sterker op je werk aan en coacht volgens het protocol.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="founding">
+      <div>
+        <h2>Tien <em>founding coaches.</em></h2>
+        <p>De eerste tien coaches krijgen een voordeel op de opleiding en bouwen Sterker op je werk vanaf het begin mee op. Wil je weten waar de aanpak op rust? <a href="/whitepaper?src=voor_coaches">Lees de whitepaper</a>.</p>
+      </div>
+      <ul class="past">
+        <li>Je bent een ervaren coach</li>
+        <li>Je werkt graag kort, concreet en in een vast ritme</li>
+        <li>Je hebt een netwerk van werkgevers of leidinggevenden</li>
+        <li>Je werkt zelfstandig, vanuit je eigen praktijk</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="aanmelden">
+  <div class="wrap formulier">
+    <div id="formulier-stap">
+      <h2>Meld je aan als <em>founding coach.</em></h2>
+      <p class="intro" style="margin-bottom:10px">Daarna kies je een moment voor de kennismaking van 20 minuten.</p>
+      <form id="formulier" class="kaart" novalidate>
+        <label>Waar werk je als coach vooral mee?</label>
+        <div class="pillen">
+          <label><input type="radio" name="achtergrond" value="loopbaan">Loopbaan en ontwikkeling</label>
+          <label><input type="radio" name="achtergrond" value="leiderschap">Leiderschap en teams</label>
+          <label><input type="radio" name="achtergrond" value="vitaliteit">Vitaliteit en energie</label>
+          <label><input type="radio" name="achtergrond" value="gedrag">Gedrag en gewoonten</label>
+          <label><input type="radio" name="achtergrond" value="anders">Iets anders</label>
+        </div>
+        <label for="naam">Je naam</label>
+        <input type="text" id="naam" name="naam" autocomplete="name" required>
+        <label for="email">E-mailadres</label>
+        <input type="email" id="email" name="email" autocomplete="email" required>
+        <label for="telefoon">Telefoon <span class="opt">(als je wilt)</span></label>
+        <input type="tel" id="telefoon" name="telefoon" autocomplete="tel">
+        <label for="praktijk">Je praktijk of website <span class="opt">(als je wilt)</span></label>
+        <input type="text" id="praktijk" name="praktijk">
+        <label for="toelichting">Wat spreekt je aan? <span class="opt">(mag kort)</span></label>
+        <textarea id="toelichting" name="toelichting"></textarea>
+        <div class="fout" id="fout" hidden></div>
+        <button class="knop" type="submit" id="verstuur">Kies je moment</button>
+        <p class="klein-tekst">Hoe we met je gegevens omgaan, lees je in de <a href="/privacy">privacyverklaring</a>.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">Happly · Sterker op je werk · <a href="https://happly.nl">happly.nl</a> · <a href="/privacy">Privacy</a></div></footer>
+
+<script>
+(function(){
+  var el = function(id){ return document.getElementById(id); };
+  var q = new URLSearchParams(location.search);
+  el("formulier").addEventListener("submit", function(e){
+    e.preventDefault();
+    var f = el("formulier"), knop = el("verstuur");
+    var a = document.querySelector('input[name="achtergrond"]:checked');
+    var invoer = { achtergrond: a ? a.value : "", naam: f.elements.naam.value, email: f.elements.email.value, telefoon: f.elements.telefoon.value,
+      praktijk: f.elements.praktijk.value, toelichting: f.elements.toelichting.value, src: q.get("src") };
+    el("fout").hidden = true; knop.disabled = true; knop.textContent = "Een moment...";
+    fetch("/api/coach", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(invoer) })
+      .then(function(r){ return r.json().then(function(d){ return { ok: r.ok, d: d }; }); })
+      .then(function(u){
+        if (!u.ok) throw new Error(u.d.error || "Dat lukte niet.");
+        location.href = u.d.cal;
+      })
+      .catch(function(err){ el("fout").textContent = err.message; el("fout").hidden = false; knop.disabled = false; knop.textContent = "Kies je moment"; });
+  });
+})();
+</script>
+</body>
+</html>

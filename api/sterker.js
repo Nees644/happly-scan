@@ -7,12 +7,14 @@
 //   /api/sterker-webhook    ->  /api/sterker?r=webhook
 //   /api/proefkwartier      ->  /api/sterker?r=proefkwartier (27 november 2026)
 //   /api/whitepaper         ->  /api/sterker?r=whitepaper (30 november 2026)
+//   /api/coach              ->  /api/sterker?r=coach (30 november 2026)
 
 import { serviceClient, logFout } from "../teamkracht-auth.js";
 import { haalBetaling } from "../mollie.js";
 import { PRODUCTEN, meldAan, zoekOpToken, startBetaling, verwerkMollieId } from "../sterker.js";
 import { plekkenOver, vraagAan } from "../proefkwartier.js";
 import { vraagAan as vraagWhitepaper } from "../whitepaper.js";
+import { meldAan as meldCoachAan } from "../coaches.js";
 
 // Onderdeel aanmelden:
 // GET: de drie programma's met hun prijs uit de tabel producten, voor het
@@ -140,10 +142,26 @@ async function whitepaper(req, res){
   }
 }
 
+/* Coaches. POST: aanmelding opslaan, bevestiging sturen, en de link naar de
+   kennismaking teruggeven. */
+async function coach(req, res){
+  if (req.method !== "POST"){ res.status(405).json({ error: "methode" }); return; }
+  const db = serviceClient();
+  const invoer = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
+  try{
+    res.status(200).json(await meldCoachAan(db, invoer));
+  }catch(e){
+    if (e.status && e.status < 500){ res.status(e.status).json({ error: e.message }); return; }
+    await logFout("coach", e.message);
+    res.status(500).json({ error: "Dat lukte niet. Probeer het zo nog eens, of mail hallo@happly.nl." });
+  }
+}
+
 export default async function handler(req, res){
   const r = req.query?.r;
   if (r === "proefkwartier") return proefkwartier(req, res);
   if (r === "whitepaper") return whitepaper(req, res);
+  if (r === "coach") return coach(req, res);
   if (r === "aanmelden") return aanmelden(req, res);
   if (r === "betaal") return betaal(req, res);
   if (r === "webhook") return webhook(req, res);

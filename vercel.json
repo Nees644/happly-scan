@@ -10,6 +10,10 @@
       "destination": "/api/sterker?r=whitepaper"
     },
     {
+      "source": "/api/coach",
+      "destination": "/api/sterker?r=coach"
+    },
+    {
       "source": "/api/sterker-aanmelden",
       "destination": "/api/sterker?r=aanmelden"
     },
