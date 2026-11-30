@@ -6,6 +6,10 @@
       "destination": "/api/sterker?r=proefkwartier"
     },
     {
+      "source": "/api/whitepaper",
+      "destination": "/api/sterker?r=whitepaper"
+    },
+    {
       "source": "/api/sterker-aanmelden",
       "destination": "/api/sterker?r=aanmelden"
     },
