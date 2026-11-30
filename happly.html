@@ -225,6 +225,13 @@ footer a{color:var(--lav);text-decoration:none}
 .vraag{border-bottom:1px solid var(--lijn,#E6DFE9)}
 .methode{margin-top:28px;font-size:1rem;color:var(--muted,#6B6472)}
 .methode a{color:var(--magenta,#D6026F);font-weight:600}
+.wp-band{background:#FDEEF4;color:var(--ink);padding:72px 0}
+.wp-band .wrap{display:grid;grid-template-columns:220px 1fr;gap:48px;align-items:center}
+.wp-band img{width:220px;height:auto;aspect-ratio:210/297;object-fit:cover;border-radius:8px;box-shadow:0 18px 40px rgba(26,11,46,.28);display:block;transform:rotate(-3deg)}
+.wp-band h2{color:var(--ink);margin:0 0 14px;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.12}
+.wp-band h2 em{color:var(--magenta);font-style:italic}
+.wp-band p{color:#5A4A66;max-width:560px;margin:0 0 26px;font-size:1.08rem}
+@media (max-width:760px){.wp-band .wrap{grid-template-columns:1fr;gap:28px}.wp-band img{width:150px}}
 .vraag summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font-weight:600;font-size:1.08rem;position:relative}
 .vraag summary::-webkit-details-marker{display:none}
 .vraag summary::after{content:"+";position:absolute;right:6px;top:16px;font-size:1.5rem;color:#D6026F;transition:transform .2s}
@@ -420,6 +427,17 @@ kwartSmile.speel(document.getElementById('kwart'));
       <div class="fade"><h3>Voor een heel team</h3><b>Op offerte</b><p>Een vaste ochtend bij jullie, op kantoor of online.</p><a class="btn btn-p" href="#contact" data-onderwerp="Een offerte voor een team" data-keuze="Ik wil een offerte voor een heel team.">Vraag een offerte aan</a></div>
     </div>
     <p class="prijsnoot">Bedragen exclusief btw, per persoon. Na het aanmelden krijg je direct de factuur en kun je meteen betalen, met creditcard of iDEAL.</p>
+  </div>
+</section>
+
+<section class="wp-band" id="whitepaper">
+  <div class="wrap">
+    <a href="https://scan.happly.nl/whitepaper?src=site_band"><img src="https://scan.happly.nl/downloads/whitepaper-voorkant.png" alt="Voorkant van de whitepaper Eén kleine stap per week" width="220" height="311" loading="lazy"></a>
+    <div>
+      <h2>Eén kleine stap per week, <em>die doorwerkt in alles.</em></h2>
+      <p>Waarom een kwartier per week meer verandert dan een hele trainingsdag. Lees het in de gratis whitepaper over de STAP-methode achter Sterker op je werk.</p>
+      <a class="btn btn-p" href="https://scan.happly.nl/whitepaper?src=site_band">Download de gratis whitepaper</a>
+    </div>
   </div>
 </section>
 
