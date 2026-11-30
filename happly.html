@@ -232,6 +232,11 @@ footer a{color:var(--lav);text-decoration:none}
 .wp-band h2 em{color:var(--magenta);font-style:italic}
 .wp-band p{color:#5A4A66;max-width:560px;margin:0 0 26px;font-size:1.08rem}
 @media (max-width:760px){.wp-band .wrap{grid-template-columns:1fr;gap:28px}.wp-band img{width:150px}}
+.coach-strip{background:var(--ink);color:#fff;padding:40px 0}
+.coach-strip .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.coach-strip h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:clamp(1.5rem,3vw,2rem);margin:0 0 4px;color:#fff}
+.coach-strip h3 em{color:#FF8CC4;font-style:italic}
+.coach-strip p{margin:0;color:#E3D6EE}
 .vraag summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font-weight:600;font-size:1.08rem;position:relative}
 .vraag summary::-webkit-details-marker{display:none}
 .vraag summary::after{content:"+";position:absolute;right:6px;top:16px;font-size:1.5rem;color:#D6026F;transition:transform .2s}
@@ -252,6 +257,7 @@ footer a{color:var(--lav);text-decoration:none}
       <li><a href="#investering">Investering</a></li>
       <li><a href="#vragen">Vragen</a></li>
       <li><a href="#over">Over</a></li>
+      <li><a href="https://scan.happly.nl/voor-coaches?src=site_nav">Voor coaches</a></li>
       <li><a class="btn btn-p" href="https://scan.happly.nl/leidersbeeld?src=site_nav">Gratis Leidersbeeld</a></li>
     </ul>
   </div>
@@ -504,6 +510,16 @@ kwartSmile.speel(document.getElementById('kwart'));
   </div>
 </section>
 </main>
+
+<section class="coach-strip" id="coaches">
+  <div class="wrap">
+    <div>
+      <h3>Ben je coach? <em>Jij coacht, wij doen de rest.</em></h3>
+      <p>Sterker op je werk als nieuwe inkomstenstroom naast je eigen praktijk.</p>
+    </div>
+    <a class="btn btn-p" href="https://scan.happly.nl/voor-coaches?src=site_strip">Lees wat het jou oplevert</a>
+  </div>
+</section>
 
 <footer>
   <div class="wrap foot">
