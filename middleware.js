@@ -20,6 +20,7 @@ export const config = {
 
 const TEAMKRACHTINDEX = /^(www\.)?teamkrachtindex\.nl$/i;
 const STERKEROPJEWERK = /^(www\.)?sterkeropjewerk\.nl$/i;
+const HONDERDDAGEN = /^(www\.)?100dagenstart\.nl$/i;
 
 // sterkeropjewerk.nl is alleen een doorverwijzing naar happly.nl (26 november
 // 2026). De regel in vercel.json doet dat voor elk pad; deze regel vangt de
@@ -29,6 +30,14 @@ export const DOEL_STERKER = "https://happly.nl/?src=sterkeropjewerk";
 export default function middleware(request){
   const host = request.headers.get("host") || "";
   if (STERKEROPJEWERK.test(host)) return Response.redirect(DOEL_STERKER, 307);
+
+  // 100dagenstart.nl toont Sterker in je nieuwe rol (1 december 2026). Rewriten,
+  // niet doorsturen: het adres in de balk blijft 100dagenstart.nl. De links op
+  // de pagina zijn relatief en werken op dit domein net zo.
+  if (HONDERDDAGEN.test(host)){
+    const doel = new URL("/eerste-100-dagen", request.url);
+    return new Response(null, { headers: { "x-middleware-rewrite": doel.toString() } });
+  }
   if (!TEAMKRACHTINDEX.test(host)) return;          // scan.happly.nl blijft zoals hij was
 
   // Zonder .html: cleanUrls staat aan in vercel.json, dus Vercel serveert de
