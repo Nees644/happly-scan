@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>De eerste 100 dagen als leidinggevende · Sterker op je werk · Happly</title>
+<meta name="description" content="Net leidinggevende geworden? Elke week een kwartier met je eigen coach, zodat je in 100 dagen stevig in je rol staat.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{--paars:#1A0B2E;--magenta:#D6026F;--roze:#FF8CC4;--room:#F7F3F0;--wit:#fff;--grijs:#6B6472;--lijn:#E6DFE9;--lav:#E3D6EE}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',system-ui,sans-serif;color:var(--paars);background:var(--room);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;line-height:1.12}
+h1{font-size:clamp(2.3rem,5.4vw,3.6rem);margin-bottom:.35em}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem);margin-bottom:.5em}
+h3{font-size:1.3rem;margin-bottom:.3em}
+em{font-style:normal;color:var(--magenta)}
+a{color:var(--magenta)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+header{background:var(--wit);border-bottom:1px solid var(--lijn)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+header img{height:28px;display:block}
+.knop{display:inline-block;font:inherit;font-weight:600;font-size:16px;background:var(--magenta);color:#fff;border:0;border-radius:999px;padding:13px 28px;cursor:pointer;text-decoration:none}
+.knop:disabled{opacity:.45;cursor:not-allowed}
+.knop.klein{padding:9px 18px;font-size:14.5px}
+.hero{position:relative;overflow:hidden;color:#fff;padding:84px 0 92px;
+background:radial-gradient(circle at 82% 48%,rgba(255,140,196,.30),transparent 34%),radial-gradient(circle at 4% 110%,rgba(255,190,150,.18),transparent 40%),linear-gradient(160deg,#3A1650 0%,#4C1E62 55%,#6A2A70 100%)}
+.hero .tekst{max-width:600px;position:relative;z-index:1}
+.hero h1 em{color:var(--roze)}
+.hero p{color:var(--lav);font-size:1.15rem;margin-bottom:28px}
+.hero svg{position:absolute;right:6%;top:50%;transform:translateY(-50%);width:300px}
+section{padding:76px 0}
+.intro{max-width:680px;color:var(--grijs);font-size:1.08rem;margin-bottom:34px}
+.kaarten{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.kaart{background:var(--wit);border:1px solid var(--lijn);border-radius:14px;padding:26px}
+.kaart p{color:var(--grijs)}
+.stappen{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.stap{background:var(--wit);border:1px solid var(--lijn);border-radius:14px;padding:24px;counter-increment:s}
+.stap::before{content:counter(s);display:block;font-family:'DM Serif Display',serif;font-size:2rem;color:var(--magenta);line-height:1;margin-bottom:10px}
+.stap p{color:var(--grijs);font-size:15.5px}
+.alt{background:var(--wit)}
+.founding{background:#FDEEF4;border-radius:16px;padding:34px 36px;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+.founding p{color:#5A2A44}
+ul.past{list-style:none}
+ul.past li{padding:7px 0 7px 28px;position:relative}
+ul.past li::before{content:"";position:absolute;left:0;top:15px;width:14px;height:8px;border-left:2.5px solid var(--magenta);border-bottom:2.5px solid var(--magenta);transform:rotate(-45deg)}
+.formulier{max-width:640px}
+form.kaart{margin-top:10px}
+label{display:block;font-size:14px;font-weight:600;margin:16px 0 5px}
+.opt{font-weight:400;color:var(--grijs)}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;font:inherit;font-size:16px;padding:11px 13px;border:1.5px solid var(--lijn);border-radius:9px;background:var(--wit);color:var(--paars)}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--magenta);outline-offset:1px;border-color:var(--magenta)}
+.pillen{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.pillen label{margin:0;font-weight:400;font-size:15px;border:1.5px solid var(--lijn);border-radius:999px;padding:8px 14px;cursor:pointer;background:var(--wit)}
+.pillen input{position:absolute;opacity:0;pointer-events:none}
+.pillen label:has(input:checked){border-color:var(--magenta);background:#FDF5F9;color:var(--magenta);font-weight:600}
+form .knop{margin-top:24px}
+.fout{background:#FDEEF4;border:1px solid #F3C6DB;color:#8A0044;border-radius:9px;padding:11px 14px;font-size:14.5px;margin-top:18px}
+.klein-tekst{font-size:14px;color:var(--grijs);margin-top:18px}
+footer{border-top:1px solid var(--lijn);padding:26px 0;font-size:13.5px;color:var(--grijs)}
+[hidden]{display:none}
+@media (max-width:900px){.hero svg{position:relative;right:auto;top:auto;transform:none;width:170px;display:block;margin:-30px 0 6px -6px}.hero{padding:44px 0 64px}.stappen{grid-template-columns:1fr 1fr}.founding{grid-template-columns:1fr;padding:28px 24px}}
+@media (max-width:600px){.kaarten,.stappen{grid-template-columns:1fr}section{padding:56px 0}}
+.herken{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:8px}
+.herken div{background:var(--wit);border:1px solid var(--lijn);border-left:4px solid var(--magenta);border-radius:10px;padding:18px 20px;color:var(--paars)}
+.twee{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.twee ul{list-style:none}
+.twee li{padding:6px 0 6px 26px;position:relative;color:var(--grijs)}
+.twee li::before{content:"";position:absolute;left:0;top:14px;width:13px;height:7px;border-left:2.5px solid var(--magenta);border-bottom:2.5px solid var(--magenta);transform:rotate(-45deg)}
+.themas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:w}
+.thema{background:var(--wit);border:1px solid var(--lijn);border-radius:12px;padding:18px 20px;counter-increment:w}
+.thema::before{content:"Week " counter(w);display:block;font-size:12.5px;font-weight:600;color:var(--magenta);margin-bottom:4px}
+.thema b{display:block;font-size:16px;margin-bottom:2px}
+.thema span{font-size:14.5px;color:var(--grijs)}
+.prijs{background:var(--paars);color:#fff;border-radius:16px;padding:34px 36px;display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center}
+.prijs h2{color:#fff}
+.prijs p{color:var(--lav)}
+.prijs .bedrag{font-family:'DM Serif Display',Georgia,serif;font-size:2.6rem;line-height:1;color:#fff}
+.prijs .bedrag small{font-family:'DM Sans',sans-serif;font-size:15px;color:var(--lav);display:block;margin-top:8px}
+.prijs .knop{margin-top:18px}
+.prijs a.tekst{color:#fff;display:inline-block;margin-top:14px;font-size:15px}
+details{background:var(--wit);border:1px solid var(--lijn);border-radius:12px;padding:16px 20px;margin-bottom:10px}
+summary{font-weight:600;cursor:pointer}
+details p{color:var(--grijs);margin-top:8px}
+@media (max-width:900px){.themas{grid-template-columns:1fr 1fr}.prijs{grid-template-columns:1fr;padding:28px 24px}}
+@media (max-width:600px){.herken,.twee,.themas{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="https://happly.nl"><img src="happly-logo.svg" alt="Happly"></a><a class="knop klein" href="#aanmelden">Meld je leidinggevende aan</a></div></header>
+
+<div class="hero"><div class="wrap">
+  <svg viewBox="0 0 620 620" aria-hidden="true"><defs><linearGradient id="kg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB38A"/><stop offset="1" stop-color="#FF4FA3"/></linearGradient></defs><circle cx="310" cy="310" r="176.4" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="33"/><path d="M408.4 340.3 L407.6 342.9 L406.6 345.5 L405.6 348.1 L404.5 350.6 L403.4 353.1 L402.2 355.6 L400.9 358.1 L399.5 360.5 L398.1 363.0 L396.6 365.4 L395.0 367.7 L393.4 370.0 L391.7 372.3 L389.9 374.6 L388.1 376.8 L386.2 379.0 L384.2 381.1 L382.2 383.1 L380.1 385.1 L378.0 387.1 L375.8 389.0 L373.5 390.9 L371.2 392.6 L368.8 394.4 L366.4 396.0 L363.9 397.6 L361.4 399.1 L358.8 400.6 L356.1 402.0 L353.5 403.3 L350.8 404.5 L348.0 405.6 L345.2 406.7 L342.4 407.7 L339.6 408.6 L336.7 409.4 L333.8 410.2 L330.9 410.8 L327.9 411.4 L325.0 411.9 L322.0 412.3 L319.0 412.6 L316.0 412.8 L313.0 413.0 L310.0 413.0 L307.0 413.0 L304.0 412.8 L301.0 412.6 L298.0 412.3 L295.0 411.9 L292.1 411.4 L289.1 410.8 L286.2 410.2 L283.3 409.4 L280.4 408.6 L277.6 407.7 L274.8 406.7 L272.0 405.6 L269.2 404.5 L266.5 403.3 L263.9 402.0 L261.2 400.6 L258.6 399.1 L256.1 397.6 L253.6 396.0 L251.2 394.4 L248.8 392.6 L246.5 390.9 L244.2 389.0 L242.0 387.1 L239.9 385.1 L237.8 383.1 L235.8 381.1 L233.8 379.0 L231.9 376.8 L230.1 374.6 L228.3 372.3 L226.6 370.0 L225.0 367.7 L223.4 365.4 L221.9 363.0 L220.5 360.5 L219.1 358.1 L217.8 355.6 L216.6 353.1 L215.5 350.6 L214.4 348.1 L213.4 345.5 L212.4 342.9 L211.6 340.3 A3.5 3.5 0 0 1 217.7 337.1 L217.7 337.1 L219.3 339.0 L221.0 341.0 L222.7 342.8 L224.4 344.7 L226.2 346.4 L228.0 348.2 L229.8 349.8 L231.7 351.5 L233.6 353.0 L235.5 354.5 L237.5 356.0 L239.4 357.4 L241.4 358.8 L243.4 360.1 L245.4 361.4 L247.5 362.6 L249.5 363.8 L251.6 364.9 L253.7 366.0 L255.8 367.0 L257.9 368.0 L260.0 368.9 L262.2 369.8 L264.3 370.7 L266.4 371.5 L268.6 372.2 L270.7 372.9 L272.9 373.6 L275.1 374.2 L277.2 374.8 L279.4 375.4 L281.6 375.9 L283.8 376.4 L286.0 376.8 L288.1 377.2 L290.3 377.5 L292.5 377.8 L294.7 378.1 L296.9 378.3 L299.1 378.5 L301.2 378.7 L303.4 378.8 L305.6 378.9 L307.8 379.0 L310.0 379.0 L312.2 379.0 L314.4 378.9 L316.6 378.8 L318.8 378.7 L320.9 378.5 L323.1 378.3 L325.3 378.1 L327.5 377.8 L329.7 377.5 L331.9 377.2 L334.0 376.8 L336.2 376.4 L338.4 375.9 L340.6 375.4 L342.8 374.8 L344.9 374.2 L347.1 373.6 L349.3 372.9 L351.4 372.2 L353.6 371.5 L355.7 370.7 L357.8 369.8 L360.0 368.9 L362.1 368.0 L364.2 367.0 L366.3 366.0 L368.4 364.9 L370.5 363.8 L372.5 362.6 L374.6 361.4 L376.6 360.1 L378.6 358.8 L380.6 357.4 L382.5 356.0 L384.5 354.5 L386.4 353.0 L388.3 351.5 L390.2 349.8 L392.0 348.2 L393.8 346.4 L395.6 344.7 L397.3 342.8 L399.0 341.0 L400.7 339.0 L402.3 337.1 A3.5 3.5 0 0 1 408.4 340.3 Z" fill="url(#kg)"/></svg>
+  <div class="tekst">
+    <h1>De eerste 100 dagen<br><em>als leidinggevende.</em></h1>
+    <p>Gepromoveerd van collega naar leidinggevende, of nieuw in het bedrijf. Elke week een kwartier met een eigen coach, zodat je na 100 dagen stevig in je rol staat.</p>
+    <a class="knop" href="#aanmelden">Meld je leidinggevende aan</a>
+  </div>
+</div></div>
+
+<section>
+  <div class="wrap">
+    <h2>Je krijgt er een vak bij, <em>maar zelden begeleiding.</em></h2>
+    <p class="intro">Wie leidinggevende wordt, is vaak de beste vakkracht van het team. Het leidinggeven zelf moet je in de praktijk leren, terwijl het werk gewoon doorgaat.</p>
+    <div class="herken">
+      <div>De collega's van gisteren zijn vandaag je team.</div>
+      <div>Je doet nog steeds alles zelf, want dat gaat sneller.</div>
+      <div>Het eerste lastige gesprek schuif je voor je uit.</div>
+      <div>Je eigen leidinggevende verwacht resultaat, je team verwacht duidelijkheid.</div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Wat het <em>oplevert.</em></h2>
+    <div class="twee">
+      <div class="kaart"><h3>Voor de nieuwe leidinggevende</h3><ul>
+        <li>Stevig in je rol, ook tegenover oud-collega's</li>
+        <li>Een team dat meer zelf oppakt</li>
+        <li>Grip op je week en energie over</li>
+        <li>Lastige gesprekken op tijd en goed gevoerd</li></ul></div>
+      <div class="kaart"><h3>Voor de organisatie</h3><ul>
+        <li>Een leidinggevende die blijft en groeit</li>
+        <li>Je beste vakkracht behouden, nu als leidinggevende</li>
+        <li>Een team dat sneller weer goed draait</li>
+        <li>Zichtbare voortgang, gemeten aan het begin en het eind</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Zo <em>werkt het.</em></h2>
+    <p class="intro">Elke week een kleine stap, op een vast moment, met dezelfde coach. Gebouwd op de <a href="/whitepaper?src=eerste_100_dagen">STAP-methode</a>.</p>
+    <div class="stappen">
+      <div class="stap"><h3>Startgesprek</h3><p>De nieuwe leidinggevende, zijn eigen leidinggevende en de coach. Wat moet er na 100 dagen staan?</p></div>
+      <div class="stap"><h3>Twaalf kwartieren</h3><p>Elke week een vast kwartier met de coach, steeds over het thema van die week.</p></div>
+      <div class="stap"><h3>Zetjes tussendoor</h3><p>Het zetje in je telefoon op het moment zelf, voor als een gesprek of een dag lastig wordt.</p></div>
+      <div class="stap"><h3>Eindgesprek</h3><p>Terugkijken en vooruitkijken, met het Leidersbeeld van het begin en het eind naast elkaar.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Twaalf weken, <em>twaalf thema's.</em></h2>
+    <p class="intro">Het thema volgt wat een nieuwe leidinggevende op dat moment tegenkomt. De coach sluit aan op wat er die week speelt.</p>
+    <div class="themas">
+      <div class="thema"><b>Je nieuwe rol</b><span>Wat er van je verwacht wordt, en wat jij verwacht.</span></div>
+      <div class="thema"><b>Van collega naar leidinggevende</b><span>Een nieuwe verhouding met je oud-collega's.</span></div>
+      <div class="thema"><b>Je team leren kennen</b><span>Wie heeft wat van jou nodig.</span></div>
+      <div class="thema"><b>Afspraken naar boven</b><span>Heldere verwachtingen met je eigen leidinggevende.</span></div>
+      <div class="thema"><b>Loslaten</b><span>Werk overdragen in plaats van het zelf doen.</span></div>
+      <div class="thema"><b>Het lastige gesprek</b><span>Op tijd, helder en met respect.</span></div>
+      <div class="thema"><b>Grip op je week</b><span>Tijd voor leidinggeven, niet alleen uitvoeren.</span></div>
+      <div class="thema"><b>Feedback</b><span>Geven, vragen en er iets mee doen.</span></div>
+      <div class="thema"><b>Knopen doorhakken</b><span>Beslissen, ook als niet iedereen het eens is.</span></div>
+      <div class="thema"><b>Je eigen stijl</b><span>Leidinggeven op een manier die bij je past.</span></div>
+      <div class="thema"><b>Energie en grenzen</b><span>Sterk blijven als het druk is.</span></div>
+      <div class="thema"><b>Vooruitkijken</b><span>Wat staat er, en wat houd je vast.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="aanmelden">
+  <div class="wrap">
+    <div class="prijs">
+      <div>
+        <h2>De investering</h2>
+        <p>Inclusief startgesprek, twaalf kwartieren met een vaste coach, Zetjes, eindgesprek en het Leidersbeeld aan het begin en het eind.</p>
+        <a class="knop" href="/sterker-aanmelden?p=leider&amp;src=eerste_100_dagen">Meld je leidinggevende aan</a><br>
+        <a class="tekst" href="https://cal.com/maarten-neeskens-aoijqe/kennismaking">Eerst kennismaken? Plan 20 minuten</a>
+      </div>
+      <div class="bedrag" id="bedrag" hidden><span id="bedrag-getal"></span><small>per leidinggevende, exclusief btw</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap" style="max-width:760px">
+    <h2>Vragen</h2>
+    <details><summary>Is een kwartier per week genoeg?</summary><p>Ja, omdat het elke week is. Een kort vast moment dat doorgaat, brengt meer dan een lange sessie die steeds wordt verzet. Het startgesprek zet de koers, en tussendoor helpt Zetjes op het moment zelf.</p></details>
+    <details><summary>Werkt het ook voor iemand die van buiten komt?</summary><p>Ja. Wie nieuw in het bedrijf is, mist de kennis van mensen en gewoonten, wie intern doorgroeit mist de afstand tot zijn oud-collega's. De thema's zijn voor beide, de coach sluit aan op wat er speelt.</p></details>
+    <details><summary>Wat ziet de organisatie?</summary><p>De voortgang en het Leidersbeeld van het begin en het eind. Wat er in de kwartieren wordt besproken, blijft tussen de leidinggevende en de coach.</p></details>
+    <details><summary>Wie is de coach?</summary><p>Een ervaren coach, opgeleid en gecertificeerd voor Sterker op je werk. De leidinggevende houdt van begin tot eind dezelfde coach.</p></details>
+  </div>
+</section>
+
+<footer><div class="wrap">Happly · Sterker op je werk · <a href="https://happly.nl">happly.nl</a> · <a href="/privacy">Privacy</a></div></footer>
+
+<script>
+fetch("/api/sterker-aanmelden").then(function(r){ return r.json(); }).then(function(d){
+  var p = (d.producten || []).find(function(x){ return x.soort === "leider"; });
+  if (!p) return;
+  document.getElementById("bedrag-getal").textContent = (p.prijs_ex_btw / 100).toLocaleString("nl-NL", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+  document.getElementById("bedrag").hidden = false;
+}).catch(function(){});
+</script>
+</body>
+</html>
