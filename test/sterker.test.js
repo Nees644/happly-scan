@@ -66,7 +66,7 @@ test("de bedragen in de migratie zijn die van happly.nl", () => {
   }
   assert.ok(sql.includes("grant select, insert, update, delete on public.sterker_aanmeldingen to service_role;"), "de grant voor service_role ontbreekt");
   assert.ok(!/to (anon|authenticated)/.test(sql.split("sterker_aanmeldingen")[1] || ""), "anon of authenticated krijgt toegang");
-  assert.deepEqual(Object.values(PRODUCTEN), ["SOW-START", "SOW-LEID", "SOW-JAAR"]);
+  assert.deepEqual(Object.values(PRODUCTEN), ["SOW-START", "SOW-LEID", "SOW-JAAR", "SOW-ROL"]);
 });
 
 test("het bedrag: prijs maal plaatsen, btw over het totaal, verlegd buiten Nederland", () => {
