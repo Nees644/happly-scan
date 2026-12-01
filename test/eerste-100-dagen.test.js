@@ -8,16 +8,20 @@ const P = readFileSync(new URL("../eerste-100-dagen.html", import.meta.url), "ut
 
 test("twaalf thema's en de vier onderdelen", () => {
   assert.equal((P.match(/class="thema"/g) || []).length, 12);
-  for (const w of ["Startgesprek", "Twaalf kwartieren", "Zetjes tussendoor", "Eindgesprek"]) assert.ok(P.includes(w), w);
+  for (const w of ["Welkomstgesprek", "welkomstkaart", "Vier weken een half uur", "Acht weken een kwartier", "Eindgesprek", "Sterker in je<br><em>nieuwe rol.</em>"]) assert.ok(P.includes(w), w);
+  assert.ok(P.includes("/whitepaper?src=nieuwe_rol"), "whitepaper");
 });
 
 test("geen bedrag in de pagina zelf, het komt uit de database", () => {
-  assert.ok(!/€\s?\d|\b695\b|&euro;/.test(P), "geen hardgecodeerd bedrag");
+  assert.ok(!/€\s?\d|\b695\b|\b1\.?750\b|&euro;/.test(P), "geen hardgecodeerd bedrag");
+  assert.ok(P.includes('x.soort === "nieuwe_rol"'));
   assert.ok(P.includes("/api/sterker-aanmelden"));
 });
 
-test("aanmelden gaat naar het programma voor leidinggevenden", () => {
-  assert.ok(P.includes("/sterker-aanmelden?p=leider&amp;src=eerste_100_dagen"));
+test("aanmelden gaat naar Sterker in je nieuwe rol", () => {
+  assert.ok(P.includes("/sterker-aanmelden?p=nieuwe_rol&amp;src=nieuwe_rol"));
+  const sql = readFileSync(new URL("../migratie-nieuwe-rol-2026-12-01.sql", import.meta.url), "utf8");
+  assert.match(sql, /'SOW-ROL', 'Sterker in je nieuwe rol, de eerste 100 dagen', 175000/);
 });
 
 test("taalregels", () => {

@@ -25,7 +25,7 @@ import { totalen, btwVerlegd, euro, nederlandseDatum } from "./factuur.js";
 import { bouwFactuurHtml } from "./factuur-mail.js";
 import { maakFactuurPdf } from "./factuur-pdf.js";
 
-export const PRODUCTEN = { start: "SOW-START", leider: "SOW-LEID", jaar: "SOW-JAAR" };
+export const PRODUCTEN = { start: "SOW-START", leider: "SOW-LEID", jaar: "SOW-JAAR", nieuwe_rol: "SOW-ROL" };
 export const BETAALTERMIJN_DAGEN = 14;
 export const MELDING_AAN = "hallo@happly.nl";
 
