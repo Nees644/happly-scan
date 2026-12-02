@@ -17,12 +17,14 @@ const zichtbaar = HTML.replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script
 
 test("de site gaat over één product, onder de missie Iedereen sterker op het werk", () => {
   // Besluit 26 november 2026: online de focus op één product.
-  // Besluit 2 december 2026: titel, kop en deelbeeld dragen de missie; het
-  // product (een vaste coach, 15 minuten per week) staat direct onder de kop.
+  // Besluit 2 december 2026: titel, kop, omschrijving en deelbeeld dragen de
+  // missie. Het hoe verschilt per product en staat bij het product, nooit in de
+  // kop of de regel eronder.
   assert.ok(/<title>Iedereen sterker op het werk/.test(HTML), "de titel draagt de missie niet");
   const hero = sectie("sterker");
   assert.ok(/<h1>.*Iedereen.*sterker op het werk\.<\/em><\/h1>/.test(hero), "de missie is niet de kop");
-  assert.ok(/class="lead">[^<]*15 minuten per week/.test(hero), "het product staat niet onder de kop");
+  assert.ok(!/class="lead">[^<]*minuten/.test(hero), "het hoe van een product staat onder de kop");
+  assert.ok(!/<title>[^<]*minuten|name="description" content="[^"]*minuten|og:description" content="[^"]*minuten/.test(HTML), "het hoe van een product staat in de titel of omschrijving");
   assert.ok(HTML.includes('og:image" content="https://scan.happly.nl/downloads/og-happly.png"'), "het deelbeeld ontbreekt");
   for (const oud of ["volhouden", "volhoudkracht", "methode", "zorg", "werkgevers", "ondernemers", "professionals", "zetjes"]){
     assert.ok(!HTML.includes(`<section id="${oud}"`), `het oude blok #${oud} staat er nog`);
