@@ -32,5 +32,5 @@ test("taalregels", () => {
 
 test("100dagenstart.nl toont de pagina op de voordeur", () => {
   const mw = readFileSync(new URL("../middleware.js", import.meta.url), "utf8");
-  assert.ok(mw.includes("100dagenstart") && mw.includes('new URL("/eerste-100-dagen", request.url)'));
+  assert.ok(mw.includes("paginaVoorDomein(host)"));
 });

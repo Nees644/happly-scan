@@ -215,5 +215,6 @@ fetch("/api/sterker-aanmelden").then(function(r){ return r.json(); }).then(funct
   document.getElementById("bedrag").hidden = false;
 }).catch(function(){});
 </script>
+<script>try{var q=new URLSearchParams(location.search),r="";try{r=document.referrer?new URL(document.referrer).hostname:""}catch(e){}navigator.sendBeacon("/api/bezoek",JSON.stringify({p:location.pathname,h:location.hostname,s:q.get("src"),r:r}))}catch(e){}</script>
 </body>
 </html>

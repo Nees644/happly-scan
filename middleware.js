@@ -12,6 +12,8 @@
 // De rest van de routering blijft in vercel.json staan: de redirects van de
 // app-paden werken wel, want redirects gaan wel vóór het bestandssysteem.
 
+import { paginaVoorDomein } from "./proposities.js";
+
 export const config = {
   // Alleen de voordeur. Elk ander pad loopt langs deze functie niet, zodat een
   // fout hier nooit de hele site kan raken.
@@ -20,7 +22,6 @@ export const config = {
 
 const TEAMKRACHTINDEX = /^(www\.)?teamkrachtindex\.nl$/i;
 const STERKEROPJEWERK = /^(www\.)?sterkeropjewerk\.nl$/i;
-const HONDERDDAGEN = /^(www\.)?100dagenstart\.nl$/i;
 
 // sterkeropjewerk.nl is alleen een doorverwijzing naar happly.nl (26 november
 // 2026). De regel in vercel.json doet dat voor elk pad; deze regel vangt de
@@ -31,11 +32,12 @@ export default function middleware(request){
   const host = request.headers.get("host") || "";
   if (STERKEROPJEWERK.test(host)) return Response.redirect(DOEL_STERKER, 307);
 
-  // 100dagenstart.nl toont Sterker in je nieuwe rol (1 december 2026). Rewriten,
-  // niet doorsturen: het adres in de balk blijft 100dagenstart.nl. De links op
-  // de pagina zijn relatief en werken op dit domein net zo.
-  if (HONDERDDAGEN.test(host)){
-    const doel = new URL("/eerste-100-dagen", request.url);
+  // Proposities met een eigen domein (zie proposities.js), zoals
+  // 100dagenstart.nl. Rewriten, niet doorsturen: het adres in de balk blijft
+  // het eigen domein. De links op de pagina's zijn relatief en werken daar net zo.
+  const pagina = paginaVoorDomein(host);
+  if (pagina){
+    const doel = new URL(pagina, request.url);
     return new Response(null, { headers: { "x-middleware-rewrite": doel.toString() } });
   }
   if (!TEAMKRACHTINDEX.test(host)) return;          // scan.happly.nl blijft zoals hij was

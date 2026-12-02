@@ -582,5 +582,6 @@ document.querySelectorAll('.fade').forEach(el=>io.observe(el));
   });
 })();
 </script>
+<script>try{var q=new URLSearchParams(location.search),r="";try{r=document.referrer?new URL(document.referrer).hostname:""}catch(e){}navigator.sendBeacon("https://scan.happly.nl/api/bezoek",JSON.stringify({p:location.pathname,h:location.hostname,s:q.get("src"),r:r}))}catch(e){}</script>
 </body>
 </html>
