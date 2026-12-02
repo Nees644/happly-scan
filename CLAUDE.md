@@ -200,7 +200,9 @@ keer werk: eenmaal om het te maken en eenmaal om het weer weg te halen.
   bedrag. Na het Leidersbeeld (bevestiging, resultaatmail, leiderpagina) is het
   aanbod het programma voor leidinggevenden met een gesprek van 20 minuten; de
   Teamfoto blijft als kleinere stap. `happly.html` is de bron van wat er bij
-  TransIP staat; de oude versie staat daar als oud261126.
+  TransIP staat; de oude versie staat daar als oud261126. Sinds 2 december 2026 dragen titel, kop, voettekst en
+  deelbeeld (`downloads/og-happly.png`) de missie Iedereen sterker op het werk;
+  het product (een vaste coach, 15 minuten per week) staat direct onder de kop.
 
 ## Werkregels
 

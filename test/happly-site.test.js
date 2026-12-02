@@ -15,11 +15,15 @@ const sectie = id => HTML.split(`id="${id}"`)[1].split("</section>")[0];
 const zichtbaar = HTML.replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>|<svg[\s\S]*?<\/svg>/g, "")
   .replace(/<img[^>]*>/g, "").replace(/<[^>]+>/g, " ");
 
-test("de site gaat over één product: Sterker op je werk in 15 minuten per week", () => {
+test("de site gaat over één product, onder de missie Iedereen sterker op het werk", () => {
   // Besluit 26 november 2026: online de focus op één product.
-  assert.ok(/<title>Sterker op je werk in 15 minuten per week/.test(HTML), "de titel draagt de claim niet");
+  // Besluit 2 december 2026: titel, kop en deelbeeld dragen de missie; het
+  // product (een vaste coach, 15 minuten per week) staat direct onder de kop.
+  assert.ok(/<title>Iedereen sterker op het werk/.test(HTML), "de titel draagt de missie niet");
   const hero = sectie("sterker");
-  assert.ok(/<h1>.*Sterker op je werk.*in 15 minuten per week\.<\/em><\/h1>/.test(hero), "de claim is niet de kop");
+  assert.ok(/<h1>.*Iedereen.*sterker op het werk\.<\/em><\/h1>/.test(hero), "de missie is niet de kop");
+  assert.ok(/class="lead">[^<]*15 minuten per week/.test(hero), "het product staat niet onder de kop");
+  assert.ok(HTML.includes('og:image" content="https://scan.happly.nl/downloads/og-happly.png"'), "het deelbeeld ontbreekt");
   for (const oud of ["volhouden", "volhoudkracht", "methode", "zorg", "werkgevers", "ondernemers", "professionals", "zetjes"]){
     assert.ok(!HTML.includes(`<section id="${oud}"`), `het oude blok #${oud} staat er nog`);
   }
