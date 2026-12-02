@@ -8,6 +8,8 @@
 //   /api/proefkwartier      ->  /api/sterker?r=proefkwartier (27 november 2026)
 //   /api/whitepaper         ->  /api/sterker?r=whitepaper (30 november 2026)
 //   /api/coach              ->  /api/sterker?r=coach (30 november 2026)
+//   /api/bezoek             ->  /api/sterker?r=bezoek (2 december 2026)
+//   /api/proposities        ->  /api/sterker?r=proposities (2 december 2026)
 
 import { serviceClient, logFout } from "../teamkracht-auth.js";
 import { haalBetaling } from "../mollie.js";
@@ -15,6 +17,7 @@ import { PRODUCTEN, meldAan, zoekOpToken, startBetaling, verwerkMollieId } from 
 import { plekkenOver, vraagAan } from "../proefkwartier.js";
 import { vraagAan as vraagWhitepaper } from "../whitepaper.js";
 import { meldAan as meldCoachAan } from "../coaches.js";
+import { bezoekRij, overzicht } from "../proposities.js";
 
 // Onderdeel aanmelden:
 // GET: de drie programma's met hun prijs uit de tabel producten, voor het
@@ -157,11 +160,52 @@ async function coach(req, res){
   }
 }
 
+/* Een bezoek tellen. Komt binnen via sendBeacon, ook van happly.nl (ander
+   domein): daarom CORS open voor POST, en tekst als body. Antwoordt altijd 204,
+   ook als er niets wordt opgeslagen. */
+async function bezoek(req, res){
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  if (req.method === "OPTIONS"){ res.setHeader("Access-Control-Allow-Methods", "POST"); res.status(204).end(); return; }
+  if (req.method !== "POST"){ res.status(405).end(); return; }
+  try{
+    const invoer = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
+    const rij = bezoekRij(invoer, req.headers["user-agent"]);
+    if (rij) await serviceClient().from("propositie_bezoeken").insert(rij);
+  }catch(e){ /* een bezoek tellen mag nooit iets breken */ }
+  res.status(204).end();
+}
+
+/* Overzicht per propositie. Beschermd met ZS_BEHEER_SLEUTEL of CRON_SECRET. */
+async function proposities(req, res){
+  res.setHeader("Cache-Control", "no-store");
+  const sleutels = [process.env.ZS_BEHEER_SLEUTEL, process.env.CRON_SECRET].filter(Boolean);
+  if (!sleutels.length || !sleutels.includes(String(req.query?.s || ""))){ res.status(401).json({ error: "Geen toegang." }); return; }
+  const db = serviceClient();
+  try{
+    const sinds = new Date(Date.now() - 365 * 864e5).toISOString();
+    const [b, s, w, p, c] = await Promise.all([
+      db.from("propositie_bezoeken").select("propositie, created_at").gte("created_at", sinds).limit(50000),
+      db.from("sterker_aanmeldingen").select("created_at, herkomst, product_code"),
+      db.from("whitepaper_aanvragen").select("created_at, herkomst"),
+      db.from("proefkwartier_aanvragen").select("created_at, herkomst"),
+      db.from("coach_aanmeldingen").select("created_at, herkomst")
+    ]);
+    res.status(200).json({ proposities: overzicht(b.data || [], {
+      sterker_aanmeldingen: s.data || [], whitepaper_aanvragen: w.data || [],
+      proefkwartier_aanvragen: p.data || [], coach_aanmeldingen: c.data || [] }) });
+  }catch(e){
+    await logFout("proposities", e.message);
+    res.status(500).json({ error: e.message });
+  }
+}
+
 export default async function handler(req, res){
   const r = req.query?.r;
   if (r === "proefkwartier") return proefkwartier(req, res);
   if (r === "whitepaper") return whitepaper(req, res);
   if (r === "coach") return coach(req, res);
+  if (r === "bezoek") return bezoek(req, res);
+  if (r === "proposities") return proposities(req, res);
   if (r === "aanmelden") return aanmelden(req, res);
   if (r === "betaal") return betaal(req, res);
   if (r === "webhook") return webhook(req, res);

@@ -14,6 +14,14 @@
       "destination": "/api/sterker?r=coach"
     },
     {
+      "source": "/api/bezoek",
+      "destination": "/api/sterker?r=bezoek"
+    },
+    {
+      "source": "/api/proposities",
+      "destination": "/api/sterker?r=proposities"
+    },
+    {
       "source": "/api/sterker-aanmelden",
       "destination": "/api/sterker?r=aanmelden"
     },

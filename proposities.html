@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Proposities · Happly</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{--paars:#1A0B2E;--magenta:#D6026F;--room:#F7F3F0;--wit:#fff;--grijs:#6B6472;--lijn:#E6DFE9}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',system-ui,sans-serif;color:var(--paars);background:var(--room);font-size:15px;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding:36px 22px 80px}
+h1{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:2rem;margin-bottom:6px}
+.sub{color:var(--grijs);margin-bottom:22px}
+.sleutel{display:flex;gap:8px;margin-bottom:22px}
+.sleutel input{font:inherit;padding:9px 12px;border:1.5px solid var(--lijn);border-radius:8px;width:280px}
+button{font:inherit;font-weight:600;background:var(--magenta);color:#fff;border:0;border-radius:999px;padding:9px 20px;cursor:pointer}
+table{width:100%;border-collapse:collapse;background:var(--wit);border:1px solid var(--lijn);border-radius:12px;overflow:hidden}
+th,td{padding:11px 12px;text-align:right;border-bottom:1px solid var(--lijn);white-space:nowrap}
+th{font-size:12.5px;color:var(--grijs);font-weight:600;background:#FBF8FA}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+td a{color:var(--paars);font-weight:600;text-decoration:none}
+td small{display:block;color:var(--grijs);font-weight:400}
+.ratio{font-weight:600;color:var(--magenta)}
+.fout{color:#8A0044;margin-bottom:14px}
+.uitleg{color:var(--grijs);font-size:13.5px;margin-top:14px}
+@media (max-width:760px){table{display:block;overflow-x:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Proposities</h1>
+  <p class="sub">Bezoeken en aanvragen per propositie. Bezoeken worden geteld zonder cookies en zonder IP-adres.</p>
+  <div class="sleutel"><input type="password" id="s" placeholder="Beheersleutel"><button id="laad">Toon</button></div>
+  <div class="fout" id="fout" hidden></div>
+  <table id="tabel" hidden>
+    <thead><tr><th>Propositie</th><th>Bezoeken 7 d</th><th>Bezoeken 30 d</th><th>Bezoeken totaal</th><th>Aanvragen 7 d</th><th>Aanvragen 30 d</th><th>Aanvragen totaal</th><th>Conversie 30 d</th></tr></thead>
+    <tbody id="rijen"></tbody>
+  </table>
+  <p class="uitleg">Aanvragen per soort staan onder de naam. Conversie is het aantal aanvragen gedeeld door het aantal bezoeken, over de laatste 30 dagen.</p>
+</div>
+<script>
+(function(){
+  var el = function(id){ return document.getElementById(id); };
+  try{ el("s").value = localStorage.getItem("happly_beheer") || ""; }catch(e){}
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+  function laad(){
+    var s = el("s").value.trim(); if (!s) return;
+    try{ localStorage.setItem("happly_beheer", s); }catch(e){}
+    el("fout").hidden = true;
+    fetch("/api/proposities?s=" + encodeURIComponent(s)).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, d: d }; }); }).then(function(u){
+      if (!u.ok) throw new Error(u.d.error || "Laden lukte niet.");
+      el("rijen").innerHTML = u.d.proposities.map(function(p){
+        var som = function(k){ return p.conversies.reduce(function(a, c){ return a + c[k]; }, 0); };
+        var soorten = p.conversies.map(function(c){ return esc(c.soort) + " " + c.totaal; }).join(" · ");
+        return "<tr><td><a href=\"" + esc(p.url) + "\" target=\"_blank\" rel=\"noopener\">" + esc(p.naam) + "</a><small>" + soorten + "</small></td>" +
+          "<td>" + p.bezoeken.d7 + "</td><td>" + p.bezoeken.d30 + "</td><td>" + p.bezoeken.totaal + "</td>" +
+          "<td>" + som("d7") + "</td><td>" + som("d30") + "</td><td>" + som("totaal") + "</td>" +
+          "<td class=\"ratio\">" + (p.ratio30 === null ? "-" : p.ratio30 + "%") + "</td></tr>";
+      }).join("");
+      el("tabel").hidden = false;
+    }).catch(function(e){ el("fout").textContent = e.message; el("fout").hidden = false; });
+  }
+  el("laad").addEventListener("click", laad);
+  el("s").addEventListener("keydown", function(e){ if (e.key === "Enter") laad(); });
+  if (el("s").value) laad();
+})();
+</script>
+</body>
+</html>
