@@ -41,13 +41,14 @@ test("de pay-off hoort niet meer bij happly.nl", () => {
 });
 
 test("de bedragen staan in De investering en kloppen met elkaar", () => {
-  // Besluit 25 november 2026: 395 voor je mensen, 695 voor de leidinggevende,
+  // Besluit 17 december 2026 (vervangt 395 en 695 van 25 november): 595 voor je
+  // mensen, 795 voor de leidinggevende,
   // 990 voor de jaarplek, een heel team op offerte. Vervangt het besluit van
   // 15 september 2026 dat er geen bedragen op de voorpagina staan.
   const bedragen = new Set([...HTML.matchAll(/&euro;(\d+)/g)].map(m => m[1]));
-  assert.deepEqual([...bedragen].sort(), ["395", "695", "990"], "er staat een ander bedrag op de site");
+  assert.deepEqual([...bedragen].sort(), ["595", "795", "990"], "er staat een ander bedrag op de site");
   const inv = sectie("investering");
-  for (const b of ["395", "695", "990"]) assert.ok(inv.includes(`&euro;${b}`), `${b} ontbreekt in De investering`);
+  for (const b of ["595", "795", "990"]) assert.ok(inv.includes(`&euro;${b}`), `${b} ontbreekt in De investering`);
   assert.ok(inv.includes("Op offerte"), "het team op offerte ontbreekt");
   assert.ok(inv.includes("exclusief btw"), "de btw-zin ontbreekt");
 });

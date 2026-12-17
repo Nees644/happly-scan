@@ -204,6 +204,10 @@ keer werk: eenmaal om het te maken en eenmaal om het weer weg te halen.
   deelbeeld (`downloads/og-happly.png`) de missie Iedereen sterker op het werk.
   Alles vertrekt vanuit de missie; het hoe (minuten, weken) verschilt per
   product en staat alleen bij dat product, nooit in kop, omschrijving of deelbeeld.
+  Sinds 17 december 2026 kost Sterker op je werk 595 (SOW-START-2) en het
+  programma voor leidinggevenden 795 (SOW-LEID-2); de oude rijen staan op
+  inactief. Elke week drie momenten: het kwartier, de stap per mail en een zetje
+  halverwege de week. Migratie `migratie-sterker-prijs-2026-12-17.sql`.
 
 ## Werkregels
 

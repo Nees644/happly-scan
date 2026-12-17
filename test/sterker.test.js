@@ -49,8 +49,8 @@ function nepDb(begin = {}){
 }
 
 const PRODUCTRIJEN = [
-  { code: "SOW-START", naam: "Sterker op je werk, twaalf weken", prijs_ex_btw: 39500, btw_promille: 210, actief: true },
-  { code: "SOW-LEID", naam: "Sterker op je werk voor leidinggevenden, twaalf weken", prijs_ex_btw: 69500, btw_promille: 210, actief: true },
+  { code: "SOW-START-2", naam: "Sterker op je werk, twaalf weken", prijs_ex_btw: 59500, btw_promille: 210, actief: true },
+  { code: "SOW-LEID-2", naam: "Sterker op je werk voor leidinggevenden, twaalf weken", prijs_ex_btw: 79500, btw_promille: 210, actief: true },
   { code: "SOW-JAAR", naam: "Sterker op je werk, jaarplek", prijs_ex_btw: 99000, btw_promille: 210, actief: true }
 ];
 
@@ -66,21 +66,31 @@ test("de bedragen in de migratie zijn die van happly.nl", () => {
   }
   assert.ok(sql.includes("grant select, insert, update, delete on public.sterker_aanmeldingen to service_role;"), "de grant voor service_role ontbreekt");
   assert.ok(!/to (anon|authenticated)/.test(sql.split("sterker_aanmeldingen")[1] || ""), "anon of authenticated krijgt toegang");
-  assert.deepEqual(Object.values(PRODUCTEN), ["SOW-START", "SOW-LEID", "SOW-JAAR", "SOW-ROL"]);
+  assert.deepEqual(Object.values(PRODUCTEN), ["SOW-START-2", "SOW-LEID-2", "SOW-JAAR", "SOW-ROL"]);
+});
+
+test("de prijzen van 17 december: nieuwe rijen, de oude op inactief", () => {
+  // Besluit 17 december 2026: 595 voor de start, 795 voor leidinggevenden.
+  const sql = readFileSync(new URL("../migratie-sterker-prijs-2026-12-17.sql", import.meta.url), "utf8");
+  for (const [code, cent] of [["SOW-START-2", 59500], ["SOW-LEID-2", 79500]]){
+    assert.ok(new RegExp(`'${code}',[^\\n]*?, ${cent},`).test(sql), `${code} staat niet op ${cent}`);
+  }
+  assert.ok(/update public\.producten set actief = false where code in \('SOW-START', 'SOW-LEID'\)/.test(sql), "de oude rijen gaan niet op inactief");
+  assert.ok(!/delete from/i.test(sql), "de migratie verwijdert iets");
 });
 
 test("het bedrag: prijs maal plaatsen, btw over het totaal, verlegd buiten Nederland", () => {
   const b = aanmeldBedrag(PRODUCTRIJEN[0], 3);
-  assert.deepEqual([b.ex, b.btw, b.totaal], [118500, 24885, 143385]);
+  assert.deepEqual([b.ex, b.btw, b.totaal], [178500, 37485, 215985]);
   const nl = aanmeldBedrag(PRODUCTRIJEN[0], 1, "NL123456789B01");
-  assert.equal(nl.btw, 8295);
+  assert.equal(nl.btw, 12495);
   const be = aanmeldBedrag(PRODUCTRIJEN[0], 1, "BE0123456789");
   assert.equal(be.btw, 0); assert.equal(be.verlegd, true);
 });
 
 test("de invoer wordt gecontroleerd en de client kiest nooit een bedrag", () => {
   const v = controleerInvoer({ ...GOED, prijs: 1, prijs_ex_btw: 1 });
-  assert.equal(v.code, "SOW-START"); assert.equal(v.email, "sanne@voorbeeld.nl"); assert.equal(v.klant_postcode, "5301 AB");
+  assert.equal(v.code, "SOW-START-2"); assert.equal(v.email, "sanne@voorbeeld.nl"); assert.equal(v.klant_postcode, "5301 AB");
   assert.ok(!("prijs" in v) && !("prijs_ex_btw" in v));
   assert.throws(() => controleerInvoer({ ...GOED, product: "SOW-START" }), /Kies een programma/);
   assert.throws(() => controleerInvoer({ ...GOED, akkoord: false }), /namens de organisatie/);
@@ -98,10 +108,10 @@ test("aanmelden maakt direct een open factuur met vervaldatum en een betaallink"
   assert.ok(uit.betaalUrl.startsWith("https://scan.happly.nl/api/sterker-betaal?t="));
   assert.equal(db.tabellen.sterker_aanmeldingen.length, 1);
   const a = db.tabellen.sterker_aanmeldingen[0];
-  assert.equal(a.bedrag_cent, 143385); assert.equal(a.status, "open");
+  assert.equal(a.bedrag_cent, 215985); assert.equal(a.status, "open");
   const f = db.tabellen.facturen[0];
   assert.equal(f.status, "open"); assert.equal(f.sterker_id, a.id); assert.ok(f.vervaldatum);
-  assert.equal(f.bedrag_totaal, 143385); assert.equal(f.regels[0].aantal, 3); assert.equal(f.klant_naam, "Bakkerij Noord");
+  assert.equal(f.bedrag_totaal, 215985); assert.equal(f.regels[0].aantal, 3); assert.equal(f.klant_naam, "Bakkerij Noord");
   assert.equal(a.factuur_id, f.id);
   assert.match(openTekst(f), /Te betalen uiterlijk/);
 });
